@@ -1,0 +1,60 @@
+# ============================================================
+# DMS Pipeline Configuration
+# ============================================================
+# Override only what you need — defaults are sane for CPU laptop.
+# See src/utils/config.py for all available options.
+# ============================================================
+
+system:
+  log_level: "INFO"
+  structured_logging: false
+
+capture:
+  source: 0          # 0 = webcam, "path/to/video.mp4" = file
+  target_fps: 15.0
+
+models:
+  face:
+    path: "models/yolov8n-face.onnx"
+    device: "cpu"
+    backend: "onnx"
+    input_size: [1, 3, 640, 640]
+    warmup_runs: 3
+  eye:
+    path: "models/eye_classifier.onnx"
+    device: "cpu"
+    backend: "onnx"
+    input_size: [1, 3, 64, 64]
+    warmup_runs: 3
+  phone:
+    path: "models/yolov8n-phone.onnx"
+    device: "cpu"
+    backend: "onnx"
+    input_size: [1, 3, 416, 416]
+    warmup_runs: 3
+
+dms:
+  perclos:
+    window_seconds: 30
+    threshold: 0.40
+    ema_alpha: 0.2
+  microsleep:
+    min_duration_sec: 1.5
+  head_pose:
+    yaw_threshold_deg: 30.0
+    sustained_seconds: 2.0
+    min_face_confidence: 0.5
+  phone:
+    sustained_seconds: 1.0
+
+alerts:
+  cooldown_seconds: 5.0
+  risk_weights:
+    drowsy: 2.0
+    distracted: 1.5
+    phone: 1.0
+  risk_threshold: 3.0
+
+driver_selection:
+  method: "largest_central"
+  center_weight: 0.5

@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DMS — Driver Monitoring Dashboard</title>
+    <meta name="description" content="Real-time Driver Monitoring System analytics dashboard with live risk scoring and AI behavioral analysis.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app">
+        <!-- Header -->
+        <header class="header" id="header">
+            <div class="header-left">
+                <div class="logo">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"/>
+                        <path d="M12 6v6l4 2"/>
+                    </svg>
+                    <h1>DMS Analytics</h1>
+                </div>
+                <div class="connection-badge" id="connectionBadge">
+                    <span class="dot"></span>
+                    <span class="label">Disconnected</span>
+                </div>
+            </div>
+            <div class="header-right">
+                <div class="uptime" id="uptime">00:00:00</div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main">
+            <!-- Risk Banner -->
+            <div class="risk-banner" id="riskBanner">
+                <div class="risk-level" id="riskLevelDisplay">
+                    <span class="risk-label">RISK</span>
+                    <span class="risk-value" id="riskLevel">NONE</span>
+                </div>
+                <div class="risk-score">
+                    <span class="score-label">Score</span>
+                    <span class="score-value" id="riskScore">0.0</span>
+                </div>
+                <div class="risk-perclos">
+                    <span class="perclos-label">PERCLOS</span>
+                    <span class="perclos-value" id="perclosValue">0.000</span>
+                </div>
+                <div class="risk-fps">
+                    <span class="fps-label">Latency</span>
+                    <span class="fps-value" id="latencyValue">0ms</span>
+                </div>
+            </div>
+
+            <!-- Metrics Grid -->
+            <div class="metrics-grid">
+                <div class="metric-card" id="cardMicrosleeps">
+                    <div class="metric-icon">😴</div>
+                    <div class="metric-content">
+                        <span class="metric-value" id="microsleepCount">0</span>
+                        <span class="metric-label">Microsleeps</span>
+                    </div>
+                </div>
+                <div class="metric-card" id="cardPhone">
+                    <div class="metric-icon">📱</div>
+                    <div class="metric-content">
+                        <span class="metric-value" id="phoneCount">0</span>
+                        <span class="metric-label">Phone Events</span>
+                    </div>
+                </div>
+                <div class="metric-card" id="cardAlerts">
+                    <div class="metric-icon">⚠️</div>
+                    <div class="metric-content">
+                        <span class="metric-value" id="alertCount">0</span>
+                        <span class="metric-label">Total Alerts</span>
+                    </div>
+                </div>
+                <div class="metric-card" id="cardFaces">
+                    <div class="metric-icon">👤</div>
+                    <div class="metric-content">
+                        <span class="metric-value" id="faceStatus">—</span>
+                        <span class="metric-label">Driver Status</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Two Column Layout -->
+            <div class="content-grid">
+                <!-- PERCLOS Chart -->
+                <div class="panel" id="perclosPanel">
+                    <div class="panel-header">
+                        <h2>PERCLOS Trend</h2>
+                        <span class="panel-badge" id="perclosTrend">Stable</span>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="perclosChart" width="600" height="200"></canvas>
+                    </div>
+                    <div class="threshold-indicator">
+                        <span class="threshold-line"></span>
+                        <span class="threshold-label">Threshold: 0.40</span>
+                    </div>
+                </div>
+
+                <!-- Alert Feed -->
+                <div class="panel" id="alertPanel">
+                    <div class="panel-header">
+                        <h2>Live Alerts</h2>
+                        <button class="clear-btn" id="clearAlerts" onclick="clearAlertFeed()">Clear</button>
+                    </div>
+                    <div class="alert-feed" id="alertFeed">
+                        <div class="alert-empty">No alerts yet. Monitoring...</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- GenAI Summary -->
+            <div class="panel genai-panel" id="genaiPanel">
+                <div class="panel-header">
+                    <h2>🧠 AI Behavioral Analysis</h2>
+                    <button class="generate-btn" id="generateBtn" onclick="requestGenAISummary()">
+                        Generate Summary
+                    </button>
+                </div>
+                <div class="genai-content" id="genaiContent">
+                    <div class="genai-placeholder">
+                        Click "Generate Summary" to get an AI-powered analysis of the current driving session.
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
